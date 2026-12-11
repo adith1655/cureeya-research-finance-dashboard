@@ -101,15 +101,15 @@ Balances are derived (agreed fee − sum of payments), so they cannot drift. Amo
 
 **Automation:**
 - Database views give balances and monthly totals.
-- A daily job drafts reminders for overdue balances, logs them, and never sends the same one twice.
+- A daily job drafts reminders for overdue balances, logs them, and never sends the same one twice. This needs a due date on each agreement.
 - Every status change is written to `status_history` and notifies the author.
 - Journal emails can become suggested status changes for a person to approve.
 
 **Integrations & AI agents:**
 - **Google Sheets:** Sheets API import and scheduled export. The database stays the source of truth.
 - **Excel:** `.xlsx` import and export via openpyxl, with a preview before import.
-- **Gmail:** Gmail API with OAuth.
-- **WhatsApp:** WhatsApp Business Cloud API with approved templates.
+- **Gmail:** Gmail API with OAuth and the minimum scopes needed.
+- **WhatsApp:** WhatsApp Business Cloud API with approved templates and recipient opt-in.
 - **Payment gateway:** webhooks verified by signature record collections automatically.
 - **AI agents:** Claude API agents with tool use classify journal emails, draft reminders and answer read-only questions. Anything that sends a message or changes money needs human approval.
 
